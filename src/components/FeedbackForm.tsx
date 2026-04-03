@@ -1,22 +1,25 @@
 import { useState } from "react";
-import { addFeedback } from "../actions/feedback";
+import { addFeedback, Feedback } from "../actions/feedback";
 
-export default function FeedbackForm({ onAdd }) {
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
+interface Props {
+  onAdd: (feedbacks: Feedback[]) => void;
+}
 
-  const handleSubmit = async (e) => {
+export default function FeedbackForm({ onAdd }: Props) {
+  const [name, setName] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const newFeedback = {
+    const newFeedback: Feedback = {
       name,
       message,
       date: new Date().toISOString(),
     };
 
-    const saved = await addFeedback(newFeedback);
-
-    onAdd(saved);
+    const updated = addFeedback(newFeedback);
+    onAdd(updated);
 
     setName("");
     setMessage("");
